@@ -2,7 +2,7 @@
 # Body: multipart PDF upload, raw application/pdf, or JSON
 #   {text, strategy} / {pdf_base64, strategy}
 # Returns: {resume_text, word_count, strategy, analysis}
-# One Groq call (analysis). Same model/temperature/tokens as Streamlit.
+# One Gemini call (analysis). Same model/temperature/tokens as Streamlit.
 import os
 import sys
 

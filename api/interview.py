@@ -1,7 +1,7 @@
 # api/interview.py — POST /api/interview
 # Body: {resume_text, role}
 # Returns: {questions: [{question, reason, strong_answer_hints}]}
-# One Groq call.
+# One Gemini call.
 import os
 import sys
 

@@ -3,7 +3,7 @@
 Run:  /tmp/resume-ai-venv/bin/python -m pytest tests/test_smoke.py -q
    or /tmp/resume-ai-venv/bin/python tests/test_smoke.py
 Covers: loader.from_text + section parsing, prompts (verbatim behaviour),
-stateless chatbot with a fake Groq client, analytics JSON extraction +
+stateless chatbot with a fake LLM client, analytics JSON extraction +
 fallback, PDF text extraction, and the HTTP handlers' validation paths.
 Live Groq calls are NOT tested here (no key in this environment).
 """
@@ -108,12 +108,12 @@ class TestChatbot(unittest.TestCase):
         self.assertEqual(log.tokens_out, 42)
         self.assertGreater(log.tokens_in, 0)
         self.assertGreater(log.latency_ms, 0)
-        # Cost formula unchanged from the original (GPT-4o-mini rates).
+        # Cost formula at Gemini 2.5 Flash-Lite rates ($0.10 in / $0.40 out).
         self.assertAlmostEqual(
-            log.cost_usd, log.tokens_in * 0.15 / 1_000_000 + 42 * 0.60 / 1_000_000
+            log.cost_usd, log.tokens_in * 0.10 / 1_000_000 + 42 * 0.40 / 1_000_000
         )
         call = client.chat.completions.calls[0]
-        self.assertEqual(call["model"], "llama-3.1-8b-instant")
+        self.assertEqual(call["model"], "gemini-2.5-flash-lite")
         self.assertEqual(call["temperature"], 0.1)
         self.assertEqual(call["max_tokens"], 500)
         # History was injected between system and user messages.
@@ -184,7 +184,7 @@ class TestHandlers(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        os.environ["GROQ_API_KEY"] = "dummy-key-for-local-test"
+        os.environ["GEMINI_API_KEY"] = "dummy-key-for-local-test"
         import analyze
         import chat
         import interview

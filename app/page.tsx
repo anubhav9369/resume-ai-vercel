@@ -248,7 +248,7 @@ export default function Home() {
           </span>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <span className="nav-badge">LLaMA 3.1 · Groq</span>
+          <span className="nav-badge">Gemini 2.5 Flash-Lite</span>
         </div>
       </div>
 
@@ -466,7 +466,7 @@ export default function Home() {
                       </div>
                     </div>
                     <p style={{ fontSize: 11, color: "#475569", lineHeight: 1.5 }}>
-                      Cost is an estimate at GPT-4o-mini rates, not Groq pricing.
+                      Cost is an estimate at Gemini 2.5 Flash-Lite rates.
                     </p>
                   </div>
                 )}

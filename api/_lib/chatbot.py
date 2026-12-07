@@ -43,47 +43,50 @@ class CallLog:
             "tokens_in": self.tokens_in,
             "tokens_out": self.tokens_out,
             "latency_ms": self.latency_ms,
-            # NOTE: cost is an ESTIMATE at GPT-4o-mini rates (see below).
-            # It is not Groq's LLaMA 3.1 price; the frontend labels it so.
+            # NOTE: cost is an ESTIMATE at Gemini 2.5 Flash-Lite rates
+            # (see below); the frontend labels it so.
             "cost_usd": self.cost_usd,
             "cost_estimated": True,
         }
 
 
-def make_groq_client() -> openai.OpenAI:
-    """OpenAI SDK pointed at Groq. Key read server-side only.
+def make_llm_client() -> openai.OpenAI:
+    """OpenAI SDK pointed at Google's Gemini OpenAI-compatible endpoint.
 
-    Prefers GROQ_API_KEY; falls back to OPENAI_API_KEY, the name the
-    original Streamlit app used for this same Groq key.
+    Key read server-side only from GEMINI_API_KEY — the same key the
+    MediSimplify app uses. (Switched from Groq 2026-12-08: Groq retired
+    llama-3.1-8b-instant on 2026-08-16, so every Groq call 404'd.)
     """
-    api_key = os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        raise RuntimeError("GROQ_API_KEY is not set")
+        raise RuntimeError("GEMINI_API_KEY is not set")
     # trust_env=False: the OpenAI client must not pick up host proxy
     # variables — a malformed NO_PROXY entry (e.g. bracketed IPv6) makes
     # httpx raise InvalidURL at client construction, which would drop
     # the request instead of returning a clean error.
     return openai.OpenAI(
-        base_url="https://api.groq.com/openai/v1",
+        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
         api_key=api_key,
         http_client=httpx.Client(trust_env=False, timeout=30.0),
     )
 
 
+make_groq_client = make_llm_client  # backwards-compat alias
+
+
 class ResumeChatbot:
     """Multi-turn resume Q&A chatbot (stateless)."""
 
-    # Cost constants kept verbatim from the original for parity.
-    # They are GPT-4o-mini prices (per 1M tokens, as of mid-2024) —
-    # NOT Groq's LLaMA 3.1 8B Instant price. Every figure derived from
+    # Cost constants: Gemini 2.5 Flash-Lite list prices
+    # ($0.10 in / $0.40 out per 1M tokens). Every figure derived from
     # them is labelled "estimated" in the API response and the UI.
-    PRICE_IN = 0.15 / 1_000_000   # $0.15 per 1M input tokens
-    PRICE_OUT = 0.60 / 1_000_000  # $0.60 per 1M output tokens
+    PRICE_IN = 0.10 / 1_000_000   # $0.10 per 1M input tokens
+    PRICE_OUT = 0.40 / 1_000_000  # $0.40 per 1M output tokens
 
     def __init__(
         self,
         resume_text: str,
-        model: str = "llama-3.1-8b-instant",
+        model: str = "gemini-2.5-flash-lite",
         strategy: str = "few_shot",
         max_context_tokens: int = 4000,
         client: openai.OpenAI | None = None,

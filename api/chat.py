@@ -2,7 +2,7 @@
 # Body: {resume_text, strategy, history: [{role, content}], question}
 # Returns: {answer, meta: {tokens_in, tokens_out, latency_ms,
 #   cost_usd (estimated), cost_estimated, strategy}}
-# One Groq call. Stateless: history arrives with every request.
+# One Gemini call. Stateless: history arrives with every request.
 import os
 import sys
 

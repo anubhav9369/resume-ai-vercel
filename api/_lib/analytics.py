@@ -1,8 +1,8 @@
 # api/_lib/analytics.py — near-verbatim port of src/analytics.py
 #
 # Changes vs the original (all flagged in the audit):
-# 1. make_groq_client() moved here from chatbot.py's copy; prefers
-#    GROQ_API_KEY, falls back to OPENAI_API_KEY (the original name).
+# 1. make_llm_client() moved here from chatbot.py's copy; reads
+#    GEMINI_API_KEY (switched from Groq 2026-12-08, see chatbot.py).
 # 2. get_resume_analysis() no longer leaks the raw exception text into
 #    ats_feedback (original returned str(e) to the UI). It now returns
 #    a generic message. The fallback dict shape is unchanged.
@@ -15,7 +15,7 @@ import json
 import openai
 
 from .prompts import resume_summary_prompt, interview_questions_prompt
-from .chatbot import make_groq_client
+from .chatbot import make_llm_client as make_groq_client
 
 __all__ = ["get_resume_analysis", "get_interview_questions", "make_groq_client"]
 
@@ -48,7 +48,7 @@ def get_resume_analysis(resume_text: str, client: openai.OpenAI) -> dict:
     try:
         messages = resume_summary_prompt(resume_text)
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="gemini-2.5-flash-lite",
             messages=messages,
             temperature=0.2,
             max_tokens=800,
@@ -72,7 +72,7 @@ def get_interview_questions(resume_text: str, role: str, client: openai.OpenAI) 
     try:
         messages = interview_questions_prompt(resume_text, role)
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model="gemini-2.5-flash-lite",
             messages=messages,
             temperature=0.4,
             max_tokens=1000,
