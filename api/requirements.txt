@@ -1,0 +1,9 @@
+# Pinned runtime dependencies for the Vercel Python serverless functions.
+# Trimmed from the Streamlit app's requirements.txt: streamlit,
+# python-dotenv, pandas, rich and pytest are NOT needed here and are
+# deliberately excluded (pandas alone is the biggest bundle risk).
+# Pins verified to exist on PyPI 2026-12-07.
+openai==1.102.0
+httpx==0.29.0
+tiktoken==0.11.0
+PyMuPDF==1.26.5
