@@ -108,12 +108,12 @@ class TestChatbot(unittest.TestCase):
         self.assertEqual(log.tokens_out, 42)
         self.assertGreater(log.tokens_in, 0)
         self.assertGreater(log.latency_ms, 0)
-        # Cost formula at Gemini 2.5 Flash-Lite rates ($0.10 in / $0.40 out).
+        # Cost formula at Gemini 3.5 Flash-Lite rates ($0.30 in / $2.50 out).
         self.assertAlmostEqual(
-            log.cost_usd, log.tokens_in * 0.10 / 1_000_000 + 42 * 0.40 / 1_000_000
+            log.cost_usd, log.tokens_in * 0.30 / 1_000_000 + 42 * 2.50 / 1_000_000
         )
         call = client.chat.completions.calls[0]
-        self.assertEqual(call["model"], "gemini-2.5-flash-lite")
+        self.assertEqual(call["model"], "gemini-3.5-flash-lite")
         self.assertEqual(call["temperature"], 0.1)
         self.assertEqual(call["max_tokens"], 500)
         # History was injected between system and user messages.

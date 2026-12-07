@@ -43,7 +43,7 @@ class CallLog:
             "tokens_in": self.tokens_in,
             "tokens_out": self.tokens_out,
             "latency_ms": self.latency_ms,
-            # NOTE: cost is an ESTIMATE at Gemini 2.5 Flash-Lite rates
+            # NOTE: cost is an ESTIMATE at Gemini 3.5 Flash-Lite rates
             # (see below); the frontend labels it so.
             "cost_usd": self.cost_usd,
             "cost_estimated": True,
@@ -77,16 +77,16 @@ make_groq_client = make_llm_client  # backwards-compat alias
 class ResumeChatbot:
     """Multi-turn resume Q&A chatbot (stateless)."""
 
-    # Cost constants: Gemini 2.5 Flash-Lite list prices
-    # ($0.10 in / $0.40 out per 1M tokens). Every figure derived from
+    # Cost constants: Gemini 3.5 Flash-Lite list prices
+    # ($0.30 in / $2.50 out per 1M tokens). Every figure derived from
     # them is labelled "estimated" in the API response and the UI.
-    PRICE_IN = 0.10 / 1_000_000   # $0.10 per 1M input tokens
-    PRICE_OUT = 0.40 / 1_000_000  # $0.40 per 1M output tokens
+    PRICE_IN = 0.30 / 1_000_000   # $0.30 per 1M input tokens
+    PRICE_OUT = 2.50 / 1_000_000  # $2.50 per 1M output tokens
 
     def __init__(
         self,
         resume_text: str,
-        model: str = "gemini-2.5-flash-lite",
+        model: str = "gemini-3.5-flash-lite",
         strategy: str = "few_shot",
         max_context_tokens: int = 4000,
         client: openai.OpenAI | None = None,

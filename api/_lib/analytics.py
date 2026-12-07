@@ -48,7 +48,7 @@ def get_resume_analysis(resume_text: str, client: openai.OpenAI) -> dict:
     try:
         messages = resume_summary_prompt(resume_text)
         response = client.chat.completions.create(
-            model="gemini-2.5-flash-lite",
+            model="gemini-3.5-flash-lite",
             messages=messages,
             temperature=0.2,
             max_tokens=800,
@@ -72,7 +72,7 @@ def get_interview_questions(resume_text: str, role: str, client: openai.OpenAI) 
     try:
         messages = interview_questions_prompt(resume_text, role)
         response = client.chat.completions.create(
-            model="gemini-2.5-flash-lite",
+            model="gemini-3.5-flash-lite",
             messages=messages,
             temperature=0.4,
             max_tokens=1000,
