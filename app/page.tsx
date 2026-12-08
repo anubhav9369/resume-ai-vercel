@@ -487,7 +487,7 @@ export default function Home() {
             {tab === "chat" ? (
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0 16px" }}>
-                  <span style={{ color: "#475569", fontSize: 13 }}>{Math.floor(messages.length / 2)} questions asked</span>
+                  <span style={{ color: "#475569", fontSize: 13 }}>{`${Math.floor(messages.length / 2)} questions asked`}</span>
                   <span className="strategy-pill">
                     Strategy: <strong style={{ color: info.color }}>{info.label}</strong>
                   </span>
